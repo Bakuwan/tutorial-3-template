@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://ds60n6krsavle" path="res://scenes/Ground.tscn" id="1_elqb8"]
 [ext_resource type="PackedScene" uid="uid://dvlyhuf4uyjqv" path="res://scenes/player.tscn" id="2_rvslj"]
+[ext_resource type="AudioStream" uid="uid://q5us7thvt5fw" path="res://assets/assets_sound_bgm.wav" id="3_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://d4hb2it6ve1q1" path="res://scenes/RobotNPC.tscn" id="4_rarhs"]
 
 [node name="Root" type="Node2D" unique_id=918599496]
 
@@ -16,3 +18,11 @@ position = Vector2(576, 394)
 
 [node name="Player" parent="." unique_id=526200011 instance=ExtResource("2_rvslj")]
 position = Vector2(575, 304)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=909238388 groups=["main_bgm"]]
+stream = ExtResource("3_0bbpv")
+volume_db = 10.0
+autoplay = true
+
+[node name="RobotNPC" parent="." unique_id=1134863551 instance=ExtResource("4_rarhs")]
+position = Vector2(903, 228)

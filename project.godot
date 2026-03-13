@@ -19,6 +19,10 @@ run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.6")
 config/icon="res://icon.png"
 
+[global_group]
+
+main_bgm=""
+
 [gui]
 
 common/drop_mouse_on_gui_input_disabled=true

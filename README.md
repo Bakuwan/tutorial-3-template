@@ -1,3 +1,4 @@
+## Tutorial 3
 ### Fitur lanjutan yang saya pilih adalah mekanik Dash, Double Jump, dan Dash Jump.
 
 ### Proses Pengerjaan
@@ -26,3 +27,31 @@ Berikut adalah langkah-langkah logika yang diimplementasikan ke dalam script uta
 - https://forum.godotengine.org/t/jump-while-dashing/72325/4
 - https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html
 - https://docs.godotengine.org/en/4.4/classes/class_time.html
+
+## Tutorial 5
+### Saya mengimplementasikan interaksi Player dengan NPC
+
+### Proses Pengerjaan
+
+1. **Pembuatan Objek Robot dan Animasi:**
+
+- Membuat scene baru untuk entitas NPC berwujud robot dan menambahkan node AnimatedSprite2D.
+
+- Mengimplementasikan animasi state idle (diam) dan happy (senang) dengan mengimpor dan memotong frame dari sebuah spritesheet ke dalam properti SpriteFrames. Animasi idle diatur agar berjalan secara otomatis (autoplay).
+
+- Menambahkan node Area2D yang dilengkapi dengan CollisionShape2D pada scene NPC untuk menciptakan zona pemicu (trigger area) interaksi di sekitar entitas robot tersebut.
+
+2. **Pemasangan Audio NPC:**
+- Menambahkan node AudioStreamPlayer2D ke dalam scene robot.
+
+3. **Konfigurasi BGM Utama**
+- Menambahkan node AudioStreamPlayer2D ke dalam scene utama dan mendaftarkannya ke group main_bgm.
+
+4. **Scripting:**
+- Menghubungkan sinyal bawaan body_entered dan body_exited dari Area2D ke dalam script NPC untuk mendeteksi masuk dan keluarnya entitas lain.
+
+- Di dalam fungsi penerima sinyal, ditambahkan pengecekan kondisional (if body.name == "Player").
+
+- Jika pemain mendekat (body_entered), script memanggil fungsi play("happy") pada AnimatedSprite2D dan menghentikan BGM level menggunakan get_tree().call_group("bgm_utama", "stop"), dan memutar audio interaksi NPC.
+
+- Sebaliknya, saat pemain menjauh (body_exited), animasi dikembalikan dengan play("idle"), audio NPC dihentikan, dan BGM level diaktifkan kembali melalui perintah get_tree().call_group("bgm_utama", "play").
